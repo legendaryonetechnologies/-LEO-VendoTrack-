@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-teal-950: #052224;
+  --color-teal-900: #072e30;
+  --color-teal-850: #09383a;
+  --color-teal-800: #0b4345;
+  --color-teal-700: #105a5d;
+  --color-teal-600: #167377;
+  --color-teal-500: #1e8f94;
+  --color-teal-100: #dff0f0;
+  --color-teal-50: #eef7f7;
+
+  --color-lime-neon: #a3e635;
+  --color-lime-bright: #bef264;
+  --color-lime-deep: #65a30d;
+  --color-lime-soft: #ecfccb;
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+@layer base {
+  :root {
+    --bg-canvas: #f3f6f6;
+    --bg-surface: #ffffff;
+    --bg-surface-muted: #f7fafa;
+    --border-subtle: #dbe5e5;
+    --border-strong: #c2d2d2;
+    --text-primary: #0b2425;
+    --text-secondary: #415c5d;
+    --text-muted: #657e7f;
+    --accent-teal: #0b4345;
+    --accent-teal-hover: #105a5d;
+    --accent-lime: #a3e635;
+    --accent-lime-ink: #072e30;
+  }
+
+  .dark {
+    --bg-canvas: #061819;
+    --bg-surface: #0b2426;
+    --bg-surface-muted: #0e2d30;
+    --border-subtle: #183e41;
+    --border-strong: #235458;
+    --text-primary: #eef7f7;
+    --text-secondary: #b4cccc;
+    --text-muted: #7fa0a1;
+    --accent-teal: #167377;
+    --accent-teal-hover: #1e8f94;
+    --accent-lime: #a3e635;
+    --accent-lime-ink: #052224;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(11, 67, 69, 0.22);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(11, 67, 69, 0.42);
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(163, 230, 53, 0.22);
+  }
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(163, 230, 53, 0.4);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0b2425 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #dbe5e5 !important;
+    break-inside: avoid;
+  }
+}
